@@ -1,0 +1,129 @@
+//Isabela Cristina - 1025B///
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem é esse Pokémon</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+body{
+    margin: 0%;
+    padding: 0%;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #abfcff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    background-color: #ffc2e4;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 2.25);
+    width: 400px;
+}
+
+h1{
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+input{
+    padding: 10px;
+    border: 1px solid #ff5f94;
+    border-radius: 5px;
+    width: 220px;
+    font-size: 14px;
+}
+
+button{
+    background-color: rgb(255, 161, 239);
+    margin-left: 5px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+button:hover{
+    background-color: black;
+    color: white;
+
+}
+.card{
+    margin-top: 30px;
+}
+
+.card img{
+    width: 180px;
+    height: 180px;
+    display: block;
+    margin: 0 auto 15px auto;
+    image-rendering: pixelated;
+}
+
+.silhueta{
+    filter:brightness(0);
+}
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+
+        <h1>Quem é esse Pokémon?</h1>
+        <input type="text" id="inputPokemon" placeholder="Digite o nome do Pokémon">
+
+        <button id="btnRevelation">Revelar</button>
+
+        <div class="card">
+            <img id="imgPokemon" class="silhueta" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png" alt="Jigglypuff">
+            
+            <h2 id="nomePokemon">??</h2>
+
+            <p id="tipoPokemon">Tipo: ??</p>
+
+        </div>
+    </div>
+
+    <script>
+        const botao = document.getElementById("btnRevelation");
+const imagem = document.getElementById ("imgPokemon");
+const nomePokemon = document.getElementById("nomePokemon");
+const tipoPokemon = document.getElementById("tipoPokemon");
+const input = document.getElementById("inputPokemon");
+
+botao.addEventListener("click", function(){
+   
+    let palpite = input.value.toLowerCase().trim();
+
+    if (palpite == "jigglypuff") {
+        alert("Você acertouu, congratulations");
+    
+    imagem.classList.remove("silhueta");
+
+    nomePokemon.innerHTML = "Jigglypuff";
+
+    tipoPokemon.innerHTML = "Tipo: Normal e Fada";
+
+    } else {
+        alert("Você errou, Oh noooo :(");
+        input.value =";"
+    }
+});
+
+    </script>
+
+
+
+</body>
+</html>
